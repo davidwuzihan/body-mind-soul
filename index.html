@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>身 · 脑 · 心 ｜ 目录</title>
+<meta name="description" content="《身·脑·心 — 走进心时代》目录页。三层楼，五部，四十五章。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* TOC page-specific tweaks */
+  .toc-hero{
+    text-align:center;
+    padding:clamp(120px,15vw,200px) var(--pad) clamp(60px,8vw,100px);
+    position:relative;
+    z-index:2;
+  }
+  .toc-hero .mark{
+    font-family:var(--serif-display);
+    letter-spacing:.5em;
+    color:var(--gold-soft);
+    font-size:13px;
+    text-transform:uppercase;
+    margin-bottom:30px;
+  }
+  .toc-hero h1{
+    font-family:var(--serif-cn);
+    font-weight:700;
+    font-size:clamp(56px,10vw,128px);
+    line-height:1;
+    letter-spacing:.18em;
+    color:#fff;
+    margin-bottom:18px;
+  }
+  .toc-hero h1 span{ display:inline-block; margin:0 .12em; }
+  .toc-hero h1 em{
+    font-style:normal;
+    color:var(--gold-soft);
+    font-size:.45em;
+    vertical-align:middle;
+    margin:0 .15em;
+  }
+  .toc-hero .en{
+    font-family:var(--serif-display);
+    letter-spacing:.42em;
+    font-size:clamp(13px,1.4vw,17px);
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    margin-bottom:48px;
+  }
+  .toc-hero .lead{
+    font-family:var(--serif-cn);
+    color:var(--ink-soft);
+    font-size:clamp(16px,1.7vw,20px);
+    max-width:600px;
+    margin:0 auto;
+    line-height:1.9;
+  }
+  .toc-hero .meta{
+    margin-top:36px;
+    display:inline-flex;
+    align-items:center;
+    gap:24px;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.32em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+  }
+  .toc-hero .meta span{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .toc-hero .meta strong{
+    font-family:var(--serif-display);
+    font-size:22px;
+    color:#fff;
+    letter-spacing:.04em;
+  }
+  .toc-hero .rule{
+    width:1px;
+    height:48px;
+    background:linear-gradient(180deg, transparent, var(--gold-soft), transparent);
+    margin:48px auto 0;
+  }
+
+  .book-toc{
+    padding:clamp(40px,6vw,90px) var(--pad) clamp(120px,14vw,180px);
+  }
+  .book-toc .wrap{
+    width:min(100%,1080px);
+    margin:0 auto;
+  }
+
+  .toc-frame{
+    display:flex;
+    flex-direction:column;
+    gap:34px;
+  }
+  .toc-frame > *{
+    width:100%;
+  }
+  .toc-bookend{
+    padding:28px 32px;
+    border:1px solid var(--line-strong);
+    background:linear-gradient(180deg, rgba(198,146,20,0.08), rgba(255,255,255,0.02));
+  }
+  .toc-bookend ul{
+    list-style:none;
+    display:grid;
+    gap:8px;
+  }
+  .toc-bookend li a{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:12px 0;
+    border-bottom:1px dashed rgba(243,234,215,0.10);
+    color:var(--ink);
+    transition:color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .toc-bookend li:last-child a{ border-bottom:none; }
+  .toc-bookend li a:hover{
+    color:#fff;
+    border-bottom-color:var(--gold);
+    transform:translateX(4px);
+  }
+  .toc-bookend .tag{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.28em;
+    color:var(--gold-soft);
+    text-transform:uppercase;
+  }
+  .toc-bookend .name{
+    font-family:var(--serif-cn);
+    font-size:16px;
+    text-align:right;
+  }
+
+  .part-block{
+    padding:36px 36px 30px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(8,25,53,0.55), rgba(3,10,23,0.78));
+    position:relative;
+  }
+  .part-block::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(circle at 88% 12%, rgba(198,146,20,0.10), transparent 32%);
+  }
+  .part-head{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:14px;
+    padding-bottom:28px;
+    margin-bottom:28px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .part-head .ord{
+    font-family:var(--serif-display);
+    font-size:clamp(11px,1.2vw,13px);
+    line-height:1;
+    color:var(--gold-soft);
+    letter-spacing:.42em;
+    text-transform:uppercase;
+  }
+  .part-head .ord small{
+    display:block;
+    margin-top:8px;
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.32em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  .part-head .glyph{
+    font-family:var(--serif-cn);
+    font-weight:700;
+    font-size:clamp(48px,7vw,84px);
+    line-height:1;
+    color:#fff;
+    letter-spacing:.22em;
+  }
+  .part-head .desc{
+    font-family:var(--serif-cn);
+    color:var(--ink-soft);
+    font-size:15px;
+    margin-top:4px;
+    letter-spacing:.06em;
+  }
+
+  .chapter-list{
+    list-style:none;
+    display:grid;
+    gap:6px;
+  }
+  .chapter-list li a{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:baseline;
+    gap:24px;
+    padding:14px 4px;
+    border-bottom:1px dashed rgba(243,234,215,0.10);
+    color:var(--ink);
+    transition:color .2s ease, border-color .2s ease, padding-left .2s ease;
+  }
+  .chapter-list li:last-child a{ border-bottom:none; }
+  .chapter-list li a:hover{
+    color:#fff;
+    border-bottom-color:var(--gold);
+    padding-left:10px;
+  }
+  .chapter-list .num{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.22em;
+    color:var(--gold-soft);
+    min-width:88px;
+    text-transform:uppercase;
+  }
+  .chapter-list .title{
+    font-family:var(--serif-cn);
+    font-size:18px;
+    letter-spacing:.04em;
+  }
+  .chapter-list .open{
+    font-family:var(--sans);
+    font-size:11px;
+    letter-spacing:.22em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    transition:color .2s ease;
+  }
+  .chapter-list li a:hover .open{ color:var(--gold-soft); }
+
+  @media (max-width: 720px){
+    .chapter-list li a{
+      grid-template-columns:auto 1fr;
+      gap:14px 18px;
+    }
+    .chapter-list .open{ display:none; }
+    .part-head .glyph{ font-size:46px; }
+  }
+</style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html#cover">
+      <span class="brand-en">Wu Zihan</span>
+      <span class="brand-cn">身 · 脑 · 心</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html#cover">封面</a>
+      <a href="foreword.html">卷首语</a>
+      <a href="preface.html">序</a>
+      <a href="#part-1">人</a>
+      <a href="#part-2">我们</a>
+      <a href="#part-3">时代</a>
+      <a href="#part-4">永恒</a>
+      <a href="#part-5">活</a>
+      <a href="afterword.html" class="nav-cta">后记</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ TOC HERO ============ -->
+    <section id="cover" class="toc-hero">
+      <div class="mark">Table of Contents</div>
+      <h1>
+        <span>身</span><em>·</em><span>脑</span><em>·</em><span>心</span>
+      </h1>
+      <div class="en">Body &nbsp;·&nbsp; Mind &nbsp;·&nbsp; Soul</div>
+      <p class="lead">
+        三层楼。五部。四十五章。<br />
+        点击任一章节，直接进入正文。
+      </p>
+      <div class="meta">
+        <span><strong>5</strong>部</span>
+        <span><strong>45</strong>章</span>
+        <span><strong>1</strong>本书</span>
+      </div>
+      <div class="rule"></div>
+    </section>
+
+    <!-- ============ BOOK TOC ============ -->
+    <section id="toc" class="book-toc">
+      <div class="wrap">
+        <div class="toc-frame">
+
+          <!-- Bookends: foreword & preface -->
+          <div class="toc-bookend">
+            <ul>
+              <li>
+                <a href="foreword.html">
+                  <span class="tag">Foreword · 卷首语</span>
+                  <span class="name">深圳，咖啡馆的空</span>
+                </a>
+              </li>
+              <li>
+                <a href="preface.html">
+                  <span class="tag">Preface · 序</span>
+                  <span class="name">凌晨两点，那个最诚实的问题</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ===== PART 1 ===== -->
+          <article id="part-1" class="part-block">
+            <header class="part-head">
+              <div class="ord">PART ONE<small>第一部</small></div>
+              <div class="glyph">人</div>
+              <div class="desc">你是什么 — 三层楼里的同时在线</div>
+            </header>
+            <ol class="chapter-list">
+              <li><a href="part-1/ch-1.html"><span class="num">第一章</span><span class="title">三层楼</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-2.html"><span class="num">第二章</span><span class="title">身：兽性</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-3.html"><span class="num">第三章</span><span class="title">身的智慧</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-4.html"><span class="num">第四章</span><span class="title">脑：理性</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-5.html"><span class="num">第五章</span><span class="title">脑的防御</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-6.html"><span class="num">第六章</span><span class="title">心：神性</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-7.html"><span class="num">第七章</span><span class="title">心的带宽</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-1/ch-8.html"><span class="num">第八章</span><span class="title">三性之战</span><span class="open">阅读 →</span></a></li>
+            </ol>
+          </article>
+
+          <!-- ===== PART 2 ===== -->
+          <article id="part-2" class="part-block">
+            <header class="part-head">
+              <div class="ord">PART TWO<small>第二部</small></div>
+              <div class="glyph">我们</div>
+              <div class="desc">关系是什么 — 两个人之间的身脑心</div>
+            </header>
+            <ol class="chapter-list">
+              <li><a href="part-2/ch-9.html"><span class="num">第九章</span><span class="title">爱的解剖</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-10.html"><span class="num">第十章</span><span class="title">心的婚姻</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-11.html"><span class="num">第十一章</span><span class="title">信任的经济学</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-12.html"><span class="num">第十二章</span><span class="title">走心的领导力</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-13.html"><span class="num">第十三章</span><span class="title">群体的身脑心</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-14.html"><span class="num">第十四章</span><span class="title">民粹与官僚</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-15.html"><span class="num">第十五章</span><span class="title">教育的灵魂</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-16.html"><span class="num">第十六章</span><span class="title">孤独与连接</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-2/ch-17.html"><span class="num">第十七章</span><span class="title">友谊</span><span class="open">阅读 →</span></a></li>
+            </ol>
+          </article>
+
+          <!-- ===== PART 3 ===== -->
+          <article id="part-3" class="part-block">
+            <header class="part-head">
+              <div class="ord">PART THREE<small>第三部</small></div>
+              <div class="glyph">时代</div>
+              <div class="desc">我们活在什么样的世界里 — 脑时代的诊断</div>
+            </header>
+            <ol class="chapter-list">
+              <li><a href="part-3/ch-18.html"><span class="num">第十八章</span><span class="title">身时代</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-19.html"><span class="num">第十九章</span><span class="title">脑时代的诊断</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-20.html"><span class="num">第二十章</span><span class="title">空心病</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-21.html"><span class="num">第二十一章</span><span class="title">商业的灵魂</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-22.html"><span class="num">第二十二章</span><span class="title">走心的品牌</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-23.html"><span class="num">第二十三章</span><span class="title">走心的产品</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-24.html"><span class="num">第二十四章</span><span class="title">环境的呼唤</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-25.html"><span class="num">第二十五章</span><span class="title">社会的病：焦虑</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-26.html"><span class="num">第二十六章</span><span class="title">社会的病：抑郁</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-3/ch-27.html"><span class="num">第二十七章</span><span class="title">社会的病：撕裂</span><span class="open">阅读 →</span></a></li>
+            </ol>
+          </article>
+
+          <!-- ===== PART 4 ===== -->
+          <article id="part-4" class="part-block">
+            <header class="part-head">
+              <div class="ord">PART FOUR<small>第四部</small></div>
+              <div class="glyph">永恒</div>
+              <div class="desc">人类一直在问什么 — 走向心时代</div>
+            </header>
+            <ol class="chapter-list">
+              <li><a href="part-4/ch-28.html"><span class="num">第二十八章</span><span class="title">科学的边界</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-29.html"><span class="num">第二十九章</span><span class="title">科学能验证的</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-30.html"><span class="num">第三十章</span><span class="title">哲学的追问</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-31.html"><span class="num">第三十一章</span><span class="title">宗教的核心</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-32.html"><span class="num">第三十二章</span><span class="title">艺术与美</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-33.html"><span class="num">第三十三章</span><span class="title">AI 之后</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-34.html"><span class="num">第三十四章</span><span class="title">心时代（上）</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-4/ch-35.html"><span class="num">第三十五章</span><span class="title">心时代（下）</span><span class="open">阅读 →</span></a></li>
+            </ol>
+          </article>
+
+          <!-- ===== PART 5 ===== -->
+          <article id="part-5" class="part-block">
+            <header class="part-head">
+              <div class="ord">PART FIVE<small>第五部</small></div>
+              <div class="glyph">活</div>
+              <div class="desc">此刻怎么活 — 把心带回每一天</div>
+            </header>
+            <ol class="chapter-list">
+              <li><a href="part-5/ch-36.html"><span class="num">第三十六章</span><span class="title">生命的质地</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-37.html"><span class="num">第三十七章</span><span class="title">死亡意识</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-38.html"><span class="num">第三十八章</span><span class="title">走心的健康</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-39.html"><span class="num">第三十九章</span><span class="title">走心的钱</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-40.html"><span class="num">第四十章</span><span class="title">走心的工作</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-41.html"><span class="num">第四十一章</span><span class="title">走心的父母</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-42.html"><span class="num">第四十二章</span><span class="title">修行不是修炼</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-43.html"><span class="num">第四十三章</span><span class="title">一期一会</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-44.html"><span class="num">第四十四章</span><span class="title">九十秒练习</span><span class="open">阅读 →</span></a></li>
+              <li><a href="part-5/ch-45.html"><span class="num">第四十五章</span><span class="title">此刻在这里</span><span class="open">阅读 →</span></a></li>
+            </ol>
+          </article>
+
+          <!-- Closing bookend: afterword -->
+          <div class="toc-bookend">
+            <ul>
+              <li>
+                <a href="afterword.html">
+                  <span class="tag">Afterword · 后记</span>
+                  <span class="name">回到那个空 — 一封写给读者的信</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>《身 · 脑 · 心》— Wu Zihan</div>
+      <div>那个空，不是问题，是邀请。</div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const progress = document.getElementById('progress');
+    function updateScrollUI() {
+      const top = window.scrollY;
+      nav.classList.toggle('scrolled', top > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = max > 0 ? (top / max) * 100 : 0;
+      progress.style.width = percent + '%';
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+  </script>
+</body>
+</html>
